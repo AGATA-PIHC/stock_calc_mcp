@@ -1,0 +1,11 @@
+services:
+  stockcalc-mcp:
+    build: .
+    environment:
+      STOCKCALC_BASE_URL: ${STOCKCALC_BASE_URL:-https://stock-calc-be-v2.pupuk.in}
+      STOCKCALC_MCP_TOKEN: ${STOCKCALC_MCP_TOKEN:?isi STOCKCALC_MCP_TOKEN di .env}
+      STOCKCALC_ALLOWED_HOSTS: ${STOCKCALC_ALLOWED_HOSTS:-}
+      STOCKCALC_RATE_LIMIT: ${STOCKCALC_RATE_LIMIT:-30}
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
